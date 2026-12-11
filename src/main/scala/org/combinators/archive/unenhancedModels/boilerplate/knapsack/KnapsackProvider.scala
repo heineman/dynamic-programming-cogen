@@ -64,7 +64,7 @@ trait KnapsackProvider extends DPObjectOrientedProvider {
 
         for {
           fibType <- ooParadigm.methodBodyCapabilities.findClass(names.mangle(implementation))
-          translated_vals <- forEach(input_value._1) { value =>
+          translated_vals <- forEach(input_value._1.toIndexedSeq) { value =>
             for {
               reified_value <- paradigm.methodBodyCapabilities.reify(TypeRep.Int, value)
             } yield reified_value

@@ -282,7 +282,7 @@ trait DeleteAndEarnObjectOrientedProvider {
         _ <- addMethod(names.mangle("helper"), helper())
         _<- addMethod(names.mangle("solution"), solution())
 
-      } yield None
+      } yield ()
     }
     addClassToProject(makeClass, names.mangle(clazzName))
   }

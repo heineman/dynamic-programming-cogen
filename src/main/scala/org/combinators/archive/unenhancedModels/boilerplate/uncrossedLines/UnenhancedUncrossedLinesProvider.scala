@@ -62,8 +62,8 @@ trait UnenhancedUncrossedLinesProvider extends DPObjectOrientedProvider {
 
           arrayType <- toTargetLanguageType(TypeRep.Array(TypeRep.Int))
 
-          ar1 <- create_int_array(input_value._1)
-          ar2 <- create_int_array(input_value._2)
+          ar1 <- create_int_array(input_value._1.toIndexedSeq)
+          ar2 <- create_int_array(input_value._2.toIndexedSeq)
 
           sol <- ooParadigm.methodBodyCapabilities.instantiateObject(fibType, Seq(ar1, ar2))
           

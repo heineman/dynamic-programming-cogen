@@ -274,9 +274,8 @@ trait Utility {
 
       intType <- toTargetLanguageType(TypeRep.Int)
       _ <- setReturnType(intType)                         // should always be int, but could be stored in Model
-    } yield None
+    } yield ()
   }
-
 
   /**
    * Institute plan for mutual recursion of helper(args) method which calls memo(args) on smaller subproblem, and that

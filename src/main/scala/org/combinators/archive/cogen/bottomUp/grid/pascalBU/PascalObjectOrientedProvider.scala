@@ -164,11 +164,12 @@ trait PascalObjectOrientedProvider extends Utility {
    */
   def makeSimpleDP(): Generator[ProjectContext, Unit] = {
     import ooParadigm.projectCapabilities._
+
     val makeClass: Generator[ClassContext, Unit] = {
       import classCapabilities._
       for {
         _ <- addMethod(names.mangle("compute"), make_compute_method())
-      } yield None
+      } yield ()
     }
 
     addClassToProject(makeClass, names.mangle("Pascal"))

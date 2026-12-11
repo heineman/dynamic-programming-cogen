@@ -97,19 +97,15 @@ trait TopDownStrategy extends Utility with EnhancedUtility {
         } yield expanded)
       }
 
-      //memo_ck <- ooParadigm.methodBodyCapabilities.getMember(memo_field, names.mangle("containsKey"))
-      //memo_cond_expr <- paradigm.methodBodyCapabilities.apply(memo_ck, Seq(key_var))
       memo_cond_expr <- maps.mapCapabilities.contains(memo_field, key_var)
 
       check_if <- impParadigm.imperativeCapabilities.ifThenElse(memo_cond_expr, for {
-//        get_method <- ooParadigm.methodBodyCapabilities.getMember(memo_field, names.mangle("get"))
-//        get_call <- paradigm.methodBodyCapabilities.apply(get_method, Seq(key_var))
         zero <- paradigm.methodBodyCapabilities.reify(TypeRep.Int, 0)
         helper_default <- helper_default(model)
         get_call <- maps.mapCapabilities.getOrElse(memo_field, key_var, helper_default)
         stmt1 <- impParadigm.imperativeCapabilities.returnStmt(get_call)
         _ <- addBlockDefinitions(Seq(stmt1))
-      } yield None, Seq.empty)
+      } yield (), Seq.empty)
       _ <- addBlockDefinitions(Seq(check_if))
 
       helper_method <- ooParadigm.methodBodyCapabilities.getMember(self, helperName)
@@ -120,33 +116,14 @@ trait TopDownStrategy extends Utility with EnhancedUtility {
 
       self <- ooParadigm.methodBodyCapabilities.selfReference()
       memo_field <- ooParadigm.methodBodyCapabilities.getMember(self, memoMapName)
-//      put_method <- ooParadigm.methodBodyCapabilities.getMember(memo_field, names.mangle("put"))
-//      func_call <- paradigm.methodBodyCapabilities.apply(put_method, Seq(key_var, result_var))
 //
       valueType <- toTargetLanguageType(helperType)
       func_call <- maps.mapCapabilities.put(memo_field, intType, valueType, key_var, result_var)     // key is always intType
       stmt1 <- impParadigm.imperativeCapabilities.assignVar(memo_field, func_call)
-      //stmt1 <- impParadigm.imperativeCapabilities.liftExpression(func_call)
       _ <- addBlockDefinitions(Seq(stmt1))
 
     } yield Some(result_var)
   }
-
-//  /**
-//   * Create the MemoType, which is always HashMap<Integer,Integer> because the solution to a DP is an integer, and
-//   * you can convert the subproblem arguments into an Integer using Cantor's pairing function.
-//   */
-//  def make_memo_type(keyType:Type, valueType:Type): Generator[ConstructorContext, Type] = {
-//    import genericsParadigm.constructorCapabilities._
-//    import ooParadigm.constructorCapabilities._
-//
-//    for {
-//      mapClass <- toTargetLanguageType(TypeRep.Map(keyType, valueType))
-//
-//      finalTpe <- applyType(mapClass, Seq(keyType, valueType))
-//
-//    } yield finalTpe
-//  }
 
   /**
    * Constructor now takes the responsibility of taking the arguments to the problem. Takes
@@ -179,7 +156,6 @@ trait TopDownStrategy extends Utility with EnhancedUtility {
           helperType = helper_problemType(model)
           actualType <- toTargetLanguageType(helperType)
           obj <- mapsInConstructors.mapCapabilities.create(intType, actualType)
-          //obj <- maps.mapCapabilities.create(intType, intType)
           _ <- initializeField(memoMapName, obj)
         } yield None
       } else {
@@ -196,13 +172,10 @@ trait TopDownStrategy extends Utility with EnhancedUtility {
       import genericsParadigm.classCapabilities._
 
       for {
-//        mapClass <- ooParadigm.classCapabilities.findClass(
-//          names.mangle("java"), names.mangle("util"), names.mangle("HashMap")
-//        )
         actual_type <- toTargetLanguageType(TypeRep.Map(keyTypeRep, valueTypeRep))
 
         _ <- addField(memoMapName, actual_type)
-      } yield None
+      } yield ()
     }
 
     def create_memo_helper(): Generator[MethodBodyContext, Option[Expression]] = {
@@ -252,7 +225,7 @@ trait TopDownStrategy extends Utility with EnhancedUtility {
 
         _ <- addMethod(helperName, outer_helper(useMemo, model))
         _ <- addMethod(computeName, make_compute_method(model))
-      } yield None
+      } yield ()
     }
 
     addClassToProject(makeClass, names.mangle(model.problem))
@@ -267,7 +240,7 @@ trait TopDownStrategy extends Utility with EnhancedUtility {
     for {
       av <- impParadigm.imperativeCapabilities.returnStmt(exp)
       _ <- addBlockDefinitions(Seq(av))
-    } yield None
+    } yield ()
   }
 
   def exploreReturns(defs:DefinitionStatement, symbolTable: Map[String,Expression], memoize:Boolean = false) : Generator[paradigm.MethodBodyContext, Seq[Statement]] = {

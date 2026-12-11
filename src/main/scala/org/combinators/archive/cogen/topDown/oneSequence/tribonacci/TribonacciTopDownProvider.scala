@@ -123,7 +123,7 @@ trait TribonacciTopDownProvider extends Utility {
       import classCapabilities._
       for {
         _ <- addMethod(names.mangle("compute"), make_compute_method())
-      } yield None
+      } yield ()
     }
 
     addClassToProject(makeClass, names.mangle("Tribonacci"))
@@ -207,7 +207,7 @@ trait TribonacciTopDownProvider extends Utility {
             _ <- paradigm.projectCapabilities.addCompilationUnit(
               paradigm.compilationUnitCapabilities.addTestSuite(testName, makeTestCase("DP"))
             )
-    } yield None
+    } yield ()
   }
 }
 

@@ -10,7 +10,6 @@ trait NumberPathsWithKCoinsApp {
     new TestExample("npk1", LiteralTuple(LiteralArray(Array(1, 2, 3,
                                                4, 6, 5,
                                                3, 2, 1), Seq(3,3)), LiteralInt(12)), LiteralInt(10), new UnitExpression) , // 12 total count
-
   )
   val model: EnhancedModel = new NumberPathsWithKCoins().model
 }

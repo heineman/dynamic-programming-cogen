@@ -188,17 +188,16 @@ trait TribonacciObjectOrientedProvider extends Utility {
       import classCapabilities._
       for {
         _ <- addMethod(names.mangle("compute"), make_compute_method())
-      } yield None
+      } yield ()
     }
 
     addClassToProject(makeClass, names.mangle("Tribonacci"))
   }
 
   def implement(): Generator[ProjectContext, Unit] = {
-
     for {
       _ <- makeSimpleDP()
-    } yield None
+    } yield ()
   }
 }
 

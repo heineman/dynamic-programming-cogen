@@ -70,7 +70,7 @@ trait WordBreakProvider extends EnhancedDPProvider with EnhancedUtility with Top
         for {
           solType <- ooParadigm.methodBodyCapabilities.findClass(names.mangle(implementation))
           s <- paradigm.methodBodyCapabilities.reify(TypeRep.String, values._1)
-          dict <- create_string_array(values._2)
+          dict <- create_string_array(values._2.toIndexedSeq)
 
           sol <- ooParadigm.methodBodyCapabilities.instantiateObject(solType, Seq(s, dict))
 

@@ -135,7 +135,7 @@ trait MaxSubarrayObjectOrientedProvider extends Utility {
       import classCapabilities._
       for {
         _ <- addMethod(names.mangle("compute"), make_compute_method())
-      } yield None
+      } yield ()
     }
 
     addClassToProject(makeClass, names.mangle("MaxSubarray"))
@@ -187,7 +187,7 @@ trait MaxSubarrayObjectOrientedProvider extends Utility {
         }
 
         for {
-          expr <- create_int_array(array_vals)
+          expr <- create_int_array(array_vals.toIndexedSeq)
           variable <- impParadigm.imperativeCapabilities.declareVar(names.mangle(example.name), arrayType, Some(expr))
           invoke <- apply(computeMethod, Seq(variable))
           solution <- paradigm.methodBodyCapabilities.reify(TypeRep.Int, expected_value)
